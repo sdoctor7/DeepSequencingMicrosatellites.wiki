@@ -9,4 +9,12 @@ First, we need to use extractor to separate out the six microsatellites from eac
 
 `sequenceTools extractor -fastq /data/bailey/julianoCollaboration/sequence_reads/htsf_seq_backups/2015_08_05_StephAndSujata_MSAMA/MSAMA_01* -checkComplement -minLen 50 -maxLen 400 -variableStart 250 -qualCheck 25 -qualCheckCutOff 0.75 -id sixMS1.id`
 
-The * in the file name makes it just use the R1 (forward reads) file. We set the minLen really low because some of the microsatellite amplicons are very small, and variableStart because we used outer primers for PCR and we are just extracting out based on the inner primers. The ID file at the end contains the forward and reverse primers.
+The * in the file name makes it just use the R1 (forward reads) file. We set the minLen really low because some of the microsatellite amplicons are very small, and variableStart because we used outer primers for PCR and we are just extracting out based on the inner primers. The ID file at the end contains the forward and reverse primers. This code should be run once for EACH SEQUENCE FILE (i.e. 6 times here - change the file path and the ID file). A separate ID file is necessary for each in order to create folders that work with qluster - but they're all the same since they all have the same microsatellites.
+
+
+Next, we start clustering!
+First, we use the `batch` command within each folder (e.g. the 2_319 folder) as follows: 
+`sequenceTools batch -run qluster -ending fastq -alninfodir alnMaster -fastq THIS -markchimeras -par ~/SeekDeep/param_files/illumina_lkmer2 -noHomopolymerWeighting -additionalOut ../2_319_clustering/locationByIndex/2_319.tab.txt`
+
+Then, process clusters from within the newly created clustering folder (e.g. 2_319_clustering) like this:
+`sequenceTools processClusters -fastq output.fastq -par ~/SeekDeep/param_files/strict_nothingAtAll -population -markChimeras -keepChimeras -condensedCollapse`
