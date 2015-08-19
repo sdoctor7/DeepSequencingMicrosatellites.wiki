@@ -19,4 +19,10 @@ First, we use the `batch` command within each folder (e.g. the 2_319 folder) as 
 
 Then, process clusters from within the newly created clustering folder (e.g. 2_319_clustering) like this:
 
-`sequenceTools processClusters -fastq output.fastq -par ~/SeekDeep/param_files/strict_nothingAtAll -population -markChimeras -keepChimeras -condensedCollapse`
+`sequenceTools processClusters -fastq output.fastq -par ~/SeekDeep/param_files/strict_nothingAtAll -population -markChimeras -condensedCollapse`
+
+Finally, to view the interactive tool, use this command:
+
+`SeekDeep popClusteringViewer -resourceDirName /home/hathawan/hathaway/SeekDeepPrivate/serverResources/ -mainDir /home/parobekc/SeekDeep/SteveM/2015_08_19_CongoMS_Steph/PfPK2_clustering/clusters_2015-08-19_14.55/ -name pcv12 -port 9892 -projectName PfPK2`
+
+and then type bib6.umassmed.edu/pcv12 into a browser!
