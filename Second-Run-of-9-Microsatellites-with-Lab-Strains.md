@@ -9,3 +9,37 @@ Next step: extractor. This is done in Christian's directory on the bib6 server (
 
 The code for extractor is: `sequenceTools extractor -fastq /data/bailey/julianoCollaboration/sequence_reads/htsf_seq_backups/2015_10_05_Steph_Microsatellites2/DRC_MS4* -checkComplement -minLen 50 -maxLen 400 -variableStart 250 -qualCheck 25 -qualCheckCutOff 0.75 -id nineMS4.id`
 and you do it for each library (1-6) just change the file name (e.g. DRC_MS1*) and the ID file (e.g. nineMS1.id)
+
+**10/6/2015**
+Now that I've finished extracting the sequences, I want to batch based on microsatellite. So I need to reorganize the files so that all of the sequences for each microsatellite across samples are together.
+
+First, `mkdir BM54 B5M51 B8M6 Pfg377 Pf9607 PolyAlpha TA109 TA119 TA88` to make the folders.
+
+Then, 
+    mv *_extractor*/BM54*.fastq BM54
+    mv *_extractor*/B5M51*.fastq B5M51
+    mv *_extractor*/B8M6*.fastq B8M6
+    mv *_extractor*/Pfg377*.fastq Pfg377
+    mv *_extractor*/Pf9607*.fastq Pf9607
+    mv *_extractor*/PolyAlpha*.fastq PolyAlpha
+    mv *_extractor*/TA109*.fastq TA109
+    mv *_extractor*/TA119*.fastq TA119
+    mv *_extractor*/TA88*.fastq TA88
+
+Also need to make a file for each microsatellite called (e.g.) BM54.tab.txt which looks like this:
+BM54	BM54_MID1	MID1
+BM54	BM54_MID2	MID2
+BM54	BM54_MID3	MID3
+BM54	BM54_MID4	MID4
+BM54	BM54_MID5	MID5
+BM54	BM54_MID6	MID6
+
+And then need to make sample directories, for example:
+`sequenceTools makesampledirectories -file BM54.tab.txt -dout BM54_clustering`
+
+Next... batch!
+Need to move into each new directory and run from there. So...
+    cd BM54
+    sequenceTools batch -run qluster -ending fastq -alninfodir alnMaster -fastq THIS -markchimeras -par ~/SeekDeep/param_files/illumina_lkmer2 -noHomopolymerWeighting -additionalOut ../BM54_clustering/locationByIndex/BM54.tab.txt
+    cd ../B5M51
+    sequenceTools batch -run qluster -ending fastq -alninfodir alnMaster -fastq THIS -markchimeras -par ~/SeekDeep/param_files/illumina_lkmer2 -noHomopolymerWeighting -additionalOut ../B5M51_clustering/locationByIndex/B5M51.tab.txt
