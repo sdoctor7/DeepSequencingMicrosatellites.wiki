@@ -43,3 +43,6 @@ Need to move into each new directory and run from there. So...
 `sequenceTools batch -run qluster -ending fastq -alninfodir alnMaster -fastq THIS -markchimeras -par ~/SeekDeep/param_files/illumina_lkmer2 -noHomopolymerWeighting -additionalOut ../BM54_clustering/locationByIndex/BM54.tab.txt`  
 `cd ../B5M51`  
 `sequenceTools batch -run qluster -ending fastq -alninfodir alnMaster -fastq THIS -markchimeras -par ~/SeekDeep/param_files/illumina_lkmer2 -noHomopolymerWeighting -additionalOut ../B5M51_clustering/locationByIndex/B5M51.tab.txt`
+
+Then, process clusters from within the newly created clustering folder (e.g. BM54_clustering) like this:
+`sequenceTools processClusters -fastq output.fastq -par ~/SeekDeep/param_files/strict_nothingAtAll -population -markChimeras -condensedCollapse`
