@@ -53,3 +53,7 @@ Doing the last bit a little differently from last time. I made a configs folder 
 
 And then I can run them all in the viewer together!
 `sequenceTools popClusteringViewer -resourceDirName /home/hathawan/hathaway/SeekDeepPrivate/serverResources/ -configDir /home/parobekc/SeekDeep/SteveM/steve_configs/ -name pcv13 -port 9893`
+
+
+Just some notes on a useful tool - opening a new screen and running something in the background.
+`screen -R server` opens a new screen called "server". To return to it, use `screen -R` and then if it's just one it'll default or if there are multiple it'll give you the option of which one to go to. To get out of the screen without closing it, use ctrl-A, ctrl-D.
