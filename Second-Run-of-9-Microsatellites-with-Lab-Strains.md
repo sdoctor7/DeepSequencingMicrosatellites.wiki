@@ -49,7 +49,7 @@ Then, process clusters from within the newly created clustering folder (e.g. BM5
 
 **10/7/2015**
 Doing the last bit a little differently from last time. I made a configs folder under the SteveM folder and for each microsatellite I'll make a config file in it using this command:
-`sequenceTools genProjectConfig -mainDir /home/parobekc/SeekDeep/SteveM/2015_10_05_Steph_Microsatellites2/B5M51_clustering/c -shortName MS_BM54 -projectName Microsatellites2 > /home/parobekc/SeekDeep/SteveM/steve_configs/Microsatellites2.config`
+`sequenceTools genProjectConfig -mainDir /home/parobekc/SeekDeep/SteveM/2015_10_05_Steph_Microsatellites2/BM54_clustering/clusters[timestamp] -shortName MS_BM54 -projectName MS_BM54 > /home/parobekc/SeekDeep/SteveM/steve_configs/MS_BM54.config`
 
 And then I can run them all in the viewer together!
 `sequenceTools popClusteringViewer -resourceDirName /home/hathawan/hathaway/SeekDeepPrivate/serverResources/ -configDir /home/parobekc/SeekDeep/SteveM/steve_configs/ -name pcv13 -port 9893`
